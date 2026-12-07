@@ -7,20 +7,15 @@ on:
 
 jobs:
   update-version:
-    name: 'Update version'
-    runs-on: 'ubuntu-22.04'
-    steps:
-      - name: 'Update version'
-        uses: antmelekhin/github-action-version-updater/.github/workflows/update-version.yml@test
-        with:
-          app_name: 'confluence'
-          json_url: 'https://my.atlassian.com/download/feeds/current/confluence.json'
-          json_filter: "[?edition=='Enterprise' && platform=='Mac OS X, Unix']"
-          json_version_keyname: 'version'
-          json_description_keyname: 'releaseNotes'
-          target: |
-            'defaults/main.yml=confluence_version'
-            'meta/argument_specs.yml=argument_specs.main.options.confluence_version.default'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
-
+    uses: antmelekhin/github-action-version-updater/.github/workflows/update-version.yml@test
+    with:
+      app_name: 'confluence'
+      json_url: 'https://my.atlassian.com/download/feeds/current/confluence.json'
+      json_filter: "[?edition=='Enterprise' && platform=='Mac OS X, Unix']"
+      json_version_keyname: 'version'
+      json_description_keyname: 'releaseNotes'
+      target: |
+        'defaults/main.yml=confluence_version'
+        'meta/argument_specs.yml=argument_specs.main.options.confluence_version.default'
+    secrets:
+      GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
