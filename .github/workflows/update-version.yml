@@ -14,7 +14,7 @@ jobs:
       json_filter: "[?edition=='Enterprise' && platform=='Mac OS X, Unix']"
       json_version_keyname: 'version'
       json_description_keyname: 'releaseNotes'
-      target: |
+      targets: |
         'defaults/main.yml=confluence_version'
         'meta/argument_specs.yml=argument_specs.main.options.confluence_version.default'
     secrets:
