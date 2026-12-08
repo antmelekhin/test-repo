@@ -8,6 +8,9 @@ on:
 jobs:
   update-version:
     uses: antmelekhin/github-action-version-updater/.github/workflows/update-version.yml@test
+    permissions:
+      contents: 'write'
+      pull-requests: 'write'
     with:
       app_name: 'confluence'
       json_url: 'https://my.atlassian.com/download/feeds/current/confluence.json'
@@ -17,5 +20,5 @@ jobs:
       targets: |
         'defaults/main.yml=confluence_version'
         'meta/argument_specs.yml=argument_specs.main.options.confluence_version.default'
-    secrets:
-      GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+    # secrets:
+    #   GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
