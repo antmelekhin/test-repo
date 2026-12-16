@@ -18,7 +18,7 @@ jobs:
       json_version_keyname: 'version'
       json_description_keyname: 'releaseNotes'
       targets: |
-        'defaults/main.yml=confluence_version'
-        'meta/argument_specs.yml=argument_specs.main.options.confluence_version.default'
+        defaults/main.yml=confluence_version
+        meta/argument_specs.yml=argument_specs.main.options.confluence_version.default
     # secrets:
     #   GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
