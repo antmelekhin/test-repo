@@ -14,7 +14,7 @@ jobs:
     with:
       app_name: 'confluence'
       json_url: 'https://my.atlassian.com/download/feeds/current/confluence.json'
-      json_filter: "[?edition=='Enterprise' && platform=='Mac OS X, Unix']"
+      json_filter: "[?platform=='Mac OS X, Unix']"
       json_version_keyname: 'version'
       json_description_keyname: 'releaseNotes'
       targets: |
