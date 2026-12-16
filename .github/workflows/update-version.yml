@@ -20,5 +20,5 @@ jobs:
       targets: |
         defaults/main.yml=confluence_version
         meta/argument_specs.yml=argument_specs.main.options.confluence_version.default
-    # secrets:
-    #   GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+    secrets:
+      GH_TOKEN: ${{ secrets.GH_TOKEN }}
