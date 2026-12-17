@@ -16,7 +16,7 @@ argument_specs:
       jira_version:
         type: 'str'
         description: 'The version of Jira to install.'
-        default: '11.3.11'
+        default: '11.3.15'
       jira_archive_name:
         type: 'str'
         description: 'Jira archive name.'
