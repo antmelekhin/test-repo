@@ -31,13 +31,22 @@ jobs:
     #     jira/defaults/main.yml=jira_version
     #     jira/meta/argument_specs.yml=argument_specs.main.options.jira_version.default
 
+    # with:
+    #   app_name: 'gitlab_runner'
+    #   json_url: 'https://gitlab.com/api/v4/projects/gitlab-org%2Fgitlab-runner/releases'
+    #   json_version_keyname: 'tag_name'
+    #   json_description_keyname: 'description'
+    #   targets: |
+    #     gitlab_runner/defaults/main.yml=gitlab_runner_binary_version
+    #     gitlab_runner/meta/argument_specs.yml=argument_specs.main.options.gitlab_runner_binary_version.default
+
     with:
-      app_name: 'gitlab-runner'
-      json_url: 'https://gitlab.com/api/v4/projects/gitlab-org%2Fgitlab-runner/releases'
+      app_name: 'windows_exporter'
+      json_url: 'https://api.github.com/repos/prometheus-community/windows_exporter/releases/latest'
       json_version_keyname: 'tag_name'
-      json_description_keyname: 'description'
+      json_description_keyname: 'html_url'
       targets: |
-        gitlab_runner/defaults/main.yml=gitlab_runner_binary_version
-        gitlab_runner/meta/argument_specs.yml=argument_specs.main.options.gitlab_runner_binary_version.default
+        windows_exporter/defaults/main.yml=windows_exporter_version
+        windows_exporter/meta/argument_specs.yml=argument_specs.main.options.windows_exporter_version.default
     secrets:
       GH_TOKEN: ${{ secrets.GH_TOKEN }}
