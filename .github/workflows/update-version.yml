@@ -7,18 +7,18 @@ on:
 
 jobs:
   update-version:
-    uses: antmelekhin/github-action-version-updater/.github/workflows/update-version.yml@test
+    uses: 'antmelekhin/github-action-version-updater/.github/workflows/update-version.yml@test'
     permissions:
       contents: 'write'
       pull-requests: 'write'
     with:
       app_name: 'confluence'
-      json_url: 'https://my.atlassian.com/download/feeds/current/confluence.json'
-      json_filter: "[?platform=='Mac OS X, Unix']"
+      json_url: 'https://my.atlassian.com/download/feeds/archived/confluence.json'
+      json_filter: "[?edition == 'Enterprise' && platform=='Mac OS X, Unix']"
       json_version_keyname: 'version'
       json_description_keyname: 'releaseNotes'
       targets: |
-        defaults/main.yml=confluence_version
-        meta/argument_specs.yml=argument_specs.main.options.confluence_version.default
+        confluence/defaults/main.yml=confluence_version
+        confluence/meta/argument_specs.yml=argument_specs.main.options.confluence_version.default
     secrets:
       GH_TOKEN: ${{ secrets.GH_TOKEN }}
