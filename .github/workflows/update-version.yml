@@ -37,7 +37,7 @@ jobs:
       json_version_keyname: 'tag_name'
       json_description_keyname: 'description'
       targets: |
-        gitlab_runner/defaults/main.yml=gitlab_runner_version
-        gitlab_runner/meta/argument_specs.yml=argument_specs.main.options.gitlab_runner_version.default
+        gitlab_runner/defaults/main.yml=gitlab_runner_binary_version
+        gitlab_runner/meta/argument_specs.yml=argument_specs.main.options.gitlab_runner_binary_version.default
     secrets:
       GH_TOKEN: ${{ secrets.GH_TOKEN }}
