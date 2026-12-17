@@ -1,0 +1,119 @@
+---
+argument_specs:
+  main:
+    short_description: 'MySQLd Exporter'
+    description:
+      - 'An Ansible role to install, configure and update L(MySQLd Exporter,https://github.com/prometheus/mysqld_exporter).'
+    author: 'Melekhin Anton'
+    options:
+      mysqld_exporter_setup:
+        type: 'str'
+        description:
+          - 'Specify whether you want to install, upgrade to the latest version, or remove MySQLd Exporter.'
+          - "Using 'install' will install the latest version of MySQLd Exporter on a fresh install."
+          - "Using 'upgrade' will upgrade MySQLd Exporter to the latest version of on every playbook execution."
+          - "Using 'uninstall' will remove MySQLd Exporter from your system."
+        choices:
+          - 'install'
+          - 'upgrade'
+          - 'uninstall'
+        default: 'install'
+      mysqld_exporter_version:
+        type: 'str'
+        description: 'The version of MySQLd Exporter to install.'
+        default: '0.20.0'
+      mysqld_exporter_archive_name:
+        type: 'str'
+        description: 'MySQLd Exporter archive name without an extension.'
+        default: 'mysqld_exporter-{{ mysqld_exporter_version }}.linux-{{ __mysqld_exporter_architecture }}'
+      mysqld_exporter_download_url:
+        type: 'str'
+        description: 'MySQLd Exporter archive download URL.'
+        default: 'https://github.com/prometheus/mysqld_exporter/releases/download/v{{ mysqld_exporter_version }}'
+      mysqld_exporter_checksum_url:
+        type: 'str'
+        description: 'MySQLd Exporter checksum file URL.'
+        default: '{{ mysqld_exporter_download_url }}/sha256sums.txt'
+      mysqld_exporter_download_path:
+        type: 'path'
+        description: 'Local path to download and extract archive.'
+        default: '/tmp'
+      mysqld_exporter_user:
+        type: 'str'
+        description: 'System user that will be created.'
+        default: 'mysqld_exporter'
+      mysqld_exporter_group:
+        type: 'str'
+        description: 'System group that will be created.'
+        default: '{{ mysqld_exporter_user }}'
+      mysqld_exporter_install_path:
+        type: 'path'
+        description: 'MySQLd Exporter installation directory.'
+        default: '/usr/local/bin'
+      mysqld_exporter_config_path:
+        type: 'path'
+        description: 'MySQLd Exporter directory, that contains the MySQL Server connection settings.'
+        default: '/etc/mysqld_exporter'
+      mysqld_exporter_mysqld_user:
+        type: 'str'
+        required: true
+        description:
+          - 'User name to use for authentication.'
+          - 'Please refer to L(the official documentation,https://github.com/prometheus/mysqld_exporter#required-grants) for a description of the required grants for a MySQL user.'
+      mysqld_exporter_mysqld_password:
+        type: 'str'
+        required: true
+        description: 'The target MySQL Server password.'
+      mysqld_exporter_mysqld_host:
+        type: 'str'
+        description: 'Hostname used for connecting to MySQL server.'
+      mysqld_exporter_mysqld_port:
+        type: 'int'
+        description: 'Port used for connecting to MySQL server.'
+        default: 3306
+      mysqld_exporter_mysqld_socket:
+        type: 'str'
+        description: 'Target MySQL server unix socket.'
+        default: '/run/mysqld/mysqld.sock'
+      mysqld_exporter_web_listen_address:
+        type: 'str'
+        description: 'Address to listen on for web interface and telemetry.'
+        default: '0.0.0.0'
+      mysqld_exporter_web_listen_port:
+        type: 'int'
+        description: 'Port number that MySQLd Exporter listens on.'
+        default: 9104
+      mysqld_exporter_web_telemetry_path:
+        type: 'str'
+        description: 'Path under which to expose metrics.'
+        default: '/metrics'
+      mysqld_exporter_log_level:
+        type: 'str'
+        description: 'MySQLd Exporter logging verbosity.'
+        choices:
+          - 'debug'
+          - 'info'
+          - 'warn'
+          - 'error'
+        default: 'info'
+      mysqld_exporter_log_format:
+        type: 'str'
+        description: 'A log message output format.'
+        choices:
+          - 'logfmt'
+          - 'json'
+        default: 'logfmt'
+      mysqld_exporter_tls_server_config:
+        type: 'dict'
+        description: 'Certificate and key files for server to use to authenticate to client'
+      mysqld_exporter_http_server_config:
+        type: 'dict'
+        description: 'Enable HTTP/2 support. Note that HTTP/2 is only supported with TLS.'
+      mysqld_exporter_basic_auth_users:
+        type: 'dict'
+        description: 'Users and password for basic authentication. Passwords are automatically hashed with bcrypt.'
+      mysqld_exporter_collectors:
+        type: 'list'
+        elements: 'str'
+        description: 'A list of collectors to use.'
+        default: []

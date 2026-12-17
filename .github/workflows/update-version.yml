@@ -49,13 +49,22 @@ jobs:
     #     windows_exporter/defaults/main.yml=windows_exporter_version
     #     windows_exporter/meta/argument_specs.yml=argument_specs.main.options.windows_exporter_version.default
 
+    # with:
+    #   app_name: 'postgres_exporter'
+    #   json_url: 'https://api.github.com/repos/prometheus-community/postgres_exporter/releases/latest'
+    #   json_version_keyname: 'tag_name'
+    #   json_description_keyname: 'html_url'
+    #   targets: |
+    #     postgres_exporter/defaults/main.yml=postgres_exporter_version
+    #     postgres_exporter/meta/argument_specs.yml=argument_specs.main.options.postgres_exporter_version.default
+
     with:
-      app_name: 'postgres_exporter'
-      json_url: 'https://api.github.com/repos/prometheus-community/postgres_exporter/releases/latest'
+      app_name: 'mysqld_exporter'
+      json_url: 'https://api.github.com/repos/prometheus/mysqld_exporter/releases/latest'
       json_version_keyname: 'tag_name'
       json_description_keyname: 'html_url'
       targets: |
-        postgres_exporter/defaults/main.yml=postgres_exporter_version
-        postgres_exporter/meta/argument_specs.yml=argument_specs.main.options.postgres_exporter_version.default
+        mysqld_exporter/defaults/main.yml=mysqld_exporter_version
+        mysqld_exporter/meta/argument_specs.yml=argument_specs.main.options.mysqld_exporter_version.default
     secrets:
       GH_TOKEN: ${{ secrets.GH_TOKEN }}
