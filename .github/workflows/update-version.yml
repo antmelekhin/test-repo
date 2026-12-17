@@ -40,13 +40,22 @@ jobs:
     #     gitlab_runner/defaults/main.yml=gitlab_runner_binary_version
     #     gitlab_runner/meta/argument_specs.yml=argument_specs.main.options.gitlab_runner_binary_version.default
 
+    # with:
+    #   app_name: 'windows_exporter'
+    #   json_url: 'https://api.github.com/repos/prometheus-community/windows_exporter/releases/latest'
+    #   json_version_keyname: 'tag_name'
+    #   json_description_keyname: 'html_url'
+    #   targets: |
+    #     windows_exporter/defaults/main.yml=windows_exporter_version
+    #     windows_exporter/meta/argument_specs.yml=argument_specs.main.options.windows_exporter_version.default
+
     with:
-      app_name: 'windows_exporter'
-      json_url: 'https://api.github.com/repos/prometheus-community/windows_exporter/releases/latest'
+      app_name: 'postgres_exporter'
+      json_url: 'https://api.github.com/repos/prometheus-community/postgres_exporter/releases/latest'
       json_version_keyname: 'tag_name'
       json_description_keyname: 'html_url'
       targets: |
-        windows_exporter/defaults/main.yml=windows_exporter_version
-        windows_exporter/meta/argument_specs.yml=argument_specs.main.options.windows_exporter_version.default
+        postgres_exporter/defaults/main.yml=postgres_exporter_version
+        postgres_exporter/meta/argument_specs.yml=argument_specs.main.options.postgres_exporter_version.default
     secrets:
       GH_TOKEN: ${{ secrets.GH_TOKEN }}
