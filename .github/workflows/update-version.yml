@@ -21,14 +21,23 @@ jobs:
     #     confluence/defaults/main.yml=confluence_version
     #     confluence/meta/argument_specs.yml=argument_specs.main.options.confluence_version.default
 
+    # with:
+    #   app_name: 'jira'
+    #   json_url: 'https://my.atlassian.com/download/feeds/archived/jira-software.json'
+    #   json_filter: "[?edition == 'Enterprise' && platform=='Mac OS X, Unix']"
+    #   json_version_keyname: 'version'
+    #   json_description_keyname: 'releaseNotes'
+    #   targets: |
+    #     jira/defaults/main.yml=jira_version
+    #     jira/meta/argument_specs.yml=argument_specs.main.options.jira_version.default
+
     with:
-      app_name: 'jira'
-      json_url: 'https://my.atlassian.com/download/feeds/archived/jira-software.json'
-      json_filter: "[?edition == 'Enterprise' && platform=='Mac OS X, Unix']"
-      json_version_keyname: 'version'
-      json_description_keyname: 'releaseNotes'
+      app_name: 'gitlab-runner'
+      json_url: 'https://gitlab.com/api/v4/projects/gitlab-org%2Fgitlab-runner/releases'
+      json_version_keyname: 'tag_name'
+      json_description_keyname: 'description'
       targets: |
-        jira/defaults/main.yml=jira_version
-        jira/meta/argument_specs.yml=argument_specs.main.options.jira_version.default
+        gitlab_runner/defaults/main.yml=gitlab_runner_version
+        gitlab_runner/meta/argument_specs.yml=argument_specs.main.options.gitlab_runner_version.default
     secrets:
       GH_TOKEN: ${{ secrets.GH_TOKEN }}
