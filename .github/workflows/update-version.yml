@@ -11,14 +11,24 @@ jobs:
     permissions:
       contents: 'write'
       pull-requests: 'write'
+    # with:
+    #   app_name: 'confluence'
+    #   json_url: 'https://my.atlassian.com/download/feeds/archived/confluence.json'
+    #   json_filter: "[?edition == 'Enterprise' && platform=='Mac OS X, Unix']"
+    #   json_version_keyname: 'version'
+    #   json_description_keyname: 'releaseNotes'
+    #   targets: |
+    #     confluence/defaults/main.yml=confluence_version
+    #     confluence/meta/argument_specs.yml=argument_specs.main.options.confluence_version.default
+
     with:
-      app_name: 'confluence'
-      json_url: 'https://my.atlassian.com/download/feeds/archived/confluence.json'
+      app_name: 'jira'
+      json_url: 'https://my.atlassian.com/download/feeds/archived/jira-software.json'
       json_filter: "[?edition == 'Enterprise' && platform=='Mac OS X, Unix']"
       json_version_keyname: 'version'
       json_description_keyname: 'releaseNotes'
       targets: |
-        confluence/defaults/main.yml=confluence_version
-        confluence/meta/argument_specs.yml=argument_specs.main.options.confluence_version.default
+        jira/defaults/main.yml=jira_version
+        jira/meta/argument_specs.yml=argument_specs.main.options.jira_version.default
     secrets:
       GH_TOKEN: ${{ secrets.GH_TOKEN }}
